@@ -85,7 +85,7 @@ async function loadPlayerStats(user) {
         return;
     }
     if (!user || isTestAccount()) return;
-    const { data, error } = await supabaseClient.from("leaderboard").select("username,best_percentage,dominant_color,total_play_seconds,cubes_completed,colors").eq("user_id", user.id).maybeSingle();
+    const { data, error } = await supabaseClient.from(STATS_TABLE).select("username,best_percentage,dominant_color,total_play_seconds,cubes_completed,colors").eq("user_id", user.id).maybeSingle();
     if (error) {
         console.error("Stats load:", error);
         stats = { bestPercentage: 0, dominantColor: "white", totalPlaySeconds: 0, cubesCompleted: 0, bestColors: [] };
@@ -112,17 +112,15 @@ async function savePlayerStats() {
     }
     if (!currentUser || isTestAccount() || savingStats) return;
     savingStats = true;
-    const username = currentUser?.user_metadata?.username || currentUser?.email?.split("@")[0] || "Игрок";
+    // Сервер (rcfcg3d_save) сам проверяет данные и хранит лучшие значения игрока.
     const payload = {
-        user_id: currentUser.id,
-        username: username,
-        best_percentage: Number(stats.bestPercentage) || 0,
-        dominant_color: stats.dominantColor || "white",
-        total_play_seconds: Number(stats.totalPlaySeconds) || 0,
-        cubes_completed: Number(stats.cubesCompleted) || 0,
-        colors: Array.isArray(stats.bestColors) ? stats.bestColors : []
+        new_percentage: Number(stats.bestPercentage) || 0,
+        new_color: stats.dominantColor || "white",
+        new_colors: Array.isArray(stats.bestColors) && stats.bestColors.length === LINE_COUNT ? stats.bestColors : [],
+        new_seconds: Math.floor(Number(stats.totalPlaySeconds) || 0),
+        new_cubes: Math.floor(Number(stats.cubesCompleted) || 0)
     };
-    const { error } = await supabaseClient.from("leaderboard").upsert(payload, { onConflict: "user_id" });
+    const { error } = await supabaseClient.rpc("rcfcg3d_save", payload);
     if (error) console.error("Stats save:", error);
     savingStats = false;
 }

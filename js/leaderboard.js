@@ -81,7 +81,7 @@ async function loadLeaderboard(mode) {
     leaderboardMessage.textContent = "Загрузка...";
     if (mode !== "percentage") clearLeaderboardCubes();
 
-    let query = supabaseClient.from("leaderboard").select("username,best_percentage,dominant_color,colors,total_play_seconds,cubes_completed");
+    let query = supabaseClient.from(STATS_TABLE).select("username,best_percentage,dominant_color,colors,total_play_seconds,cubes_completed");
 
     if (mode === "percentage") query = query.order("best_percentage", { ascending: false });
     if (mode === "time") query = query.order("total_play_seconds", { ascending: false });

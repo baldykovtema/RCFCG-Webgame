@@ -17,13 +17,18 @@ function isValidUsername(username) {
 }
 
 function usernameToEmail(username) {
-    return username.trim().toLowerCase() + "@rcfcg-game.com";
+    return username.trim().toLowerCase() + "@pvz-game.com";
+}
+
+// Старые аккаунты Мемного Кота живут на этом же сервере с другим доменом почты.
+function usernameToOldEmail(username) {
+    return username.trim().toLowerCase() + "@memecat-game.com";
 }
 
 function randomColor() {
     const hue = Math.floor(Math.random() * 360);
-    const saturation = 75 + Math.random() * 25;
-    const lightness = 50 + Math.random() * 20;
+    const saturation = (75 + Math.random() * 25).toFixed(1);
+    const lightness = (50 + Math.random() * 20).toFixed(1);
     return { css: `hsl(${hue},${saturation}%,${lightness}%)`, hue: hue };
 }
 
@@ -35,8 +40,8 @@ function generateColors() {
         const dominantCount = Math.floor(LINE_COUNT * (goldenDonutBoostActive ? 0.4 : 0.2));
         for (let i = 0; i < LINE_COUNT; i++) {
             if (i < dominantCount) {
-                const saturation = 75 + Math.random() * 25;
-                const lightness = 50 + Math.random() * 20;
+                const saturation = (75 + Math.random() * 25).toFixed(1);
+                const lightness = (50 + Math.random() * 20).toFixed(1);
                 colors.push({ css: `hsl(${dominantHue},${saturation}%,${lightness}%)`, hue: dominantHue });
             } else {
                 colors.push(randomColor());

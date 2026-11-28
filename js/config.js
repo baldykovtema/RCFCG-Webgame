@@ -1,5 +1,7 @@
-const SUPABASE_URL = "https://htooxiwcryzjopbnitef.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_EvgpU14PTHkWQRUfr6f9RQ_lOVMrN9B";
+// Supabase от RCFCG 3D (общий проект FreasyGames): те же аккаунты и та же статистика, что в RCFCG 3D.
+const SUPABASE_URL = "https://ywqxrbmgmvpbeytxjkpi.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_igyJK68YpyJYo-0KNrVZPA_rm6_gIRg";
+const STATS_TABLE = "rcfcg3d_scores";
 
 const MAX_CUBES = 21;
 const LINE_COUNT = 80;

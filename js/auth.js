@@ -141,10 +141,14 @@ loginButton.addEventListener("click", async () => {
     }
     loginButton.disabled = true;
     showAuthMessage("Выполняется вход...");
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
+    let { data, error } = await supabaseClient.auth.signInWithPassword({
         email: usernameToEmail(username),
         password: password
     });
+    if (error) {
+        const old = await supabaseClient.auth.signInWithPassword({ email: usernameToOldEmail(username), password: password });
+        if (!old.error) ({ data, error } = old);
+    }
     loginButton.disabled = false;
     if (error) {
         showAuthMessage("Неверный логин или пароль.");
